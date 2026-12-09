@@ -86,5 +86,9 @@ h1{font-size:clamp(47px,5.6vw,88px)}h2{font-size:clamp(32px,3.7vw,57px)}h3{font-
 .gpg-editor-content img{max-width:100%;height:auto}
 .gpg-editor-content .wp-block-image img{display:block}
 .gpg-editor-content a{overflow-wrap:anywhere}
+.gpg-editor-content a:not(.wp-block-button__link):not(.wp-element-button):not(.button){
+  text-decoration:underline;
+  text-underline-offset:.16em;
+}
 .gpg-editor-content .wp-block-columns{gap:2rem}
 @media(max-width:767px){.gpg-editor-content .wp-block-columns{display:block}}

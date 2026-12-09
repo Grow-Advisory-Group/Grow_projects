@@ -29,6 +29,22 @@ function gpg_seed_pages() {
 add_action('after_switch_theme','gpg_seed_pages');
 /** Use native WordPress page blocks when supplied, otherwise retain the designed theme layout. */
 function gpg_has_editor_content($post_id) {
- $raw = get_post_field('post_content', $post_id);
- return is_string($raw) && trim($raw) !== '';
+ $current = get_post();
+ if (!$current || (int) $current->ID !== (int) $post_id) {
+  $current = get_post($post_id);
+ }
+ return $current && trim($current->post_content) !== '';
+}
+
+/** Render a featured hero with its own alternative text, or use the bundled artwork. */
+function gpg_render_hero_image($fallback_path, $fallback_alt) {
+ $attachment_id = get_post_thumbnail_id(get_queried_object_id());
+ $src = $attachment_id ? wp_get_attachment_image_url($attachment_id, 'full') : false;
+ if ($src) {
+  $alt = get_post_meta($attachment_id, '_wp_attachment_image_alt', true);
+ } else {
+  $src = get_template_directory_uri() . $fallback_path;
+  $alt = $fallback_alt;
+ }
+ printf('<img alt="%s" loading="eager" src="%s"/>', esc_attr($alt), esc_url($src));
 }
